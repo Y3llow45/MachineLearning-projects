@@ -1,5 +1,5 @@
 # MachineLearning-NeuralNetwork-stuff
-Small and simple projects
+Data classification, LLM, ML, other AI projects
 
 ## Projects
 **Digit Recognition** - 6 different AI model trained to recognize hand written digits. Best model is Convolutional Neural Networks trained with enhanced data augmentation and scheduled optimzer.
