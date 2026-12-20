@@ -43,7 +43,7 @@ def plot_model(experience, salary, weight, bias):
     plt.legend()
     plt.show()
 
-def main(experience, salary):
+def main_v1(experience, salary): #Bruteforce method - just try all possible combinations
     best_score = 500000
     for w in range(90):
         for b in range(20):
@@ -64,4 +64,4 @@ def main(experience, salary):
     best = min(history, key=lambda item: item["score"])
     plot_model(experience, salary, best["weight"], best["bias"])
 
-main(experience, salary)
+main_v1(experience, salary)
