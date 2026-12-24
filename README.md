@@ -2,6 +2,13 @@
 Data classification, LLM, ML, other AI projects
 
 ## Projects
+**Custom Linear Regression model** - Custom linear regression without external libraries (only for plotting the data on a graph) <br>
+Version 1 <br>
+Uses bruteforce to find best model within the given range
+
+Version 2 <br>
+Uses calculated ranges and adjusts both weight and bias according to the mean square error of the previous model
+
 **Digit Recognition** - 6 different AI model trained to recognize hand written digits. Best model is Convolutional Neural Networks trained with enhanced data augmentation and scheduled optimzer.
 Accuracy: 98.69% and test score: 9/10
 
