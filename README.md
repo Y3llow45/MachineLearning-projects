@@ -2,9 +2,10 @@
 Data classification, LLM, ML, other AI projects
 
 ## Projects
-**Custom Linear Regression model** - Custom linear regression without external libraries (only for plotting the data on a graph) <br>
+**Custom Linear Regression model** - Custom linear regression without external libraries (only matplotlib for plotting the data on a graph) <br>
 Version 1 <br>
 Uses bruteforce to find best model within the given range
+<img width="640" height="480" alt="Figure_1" src="https://github.com/user-attachments/assets/f3318b19-6fbc-45db-91f6-0c7c1045cc8f" />
 
 Version 2 <br>
 Uses calculated ranges and adjusts both weight and bias according to the mean square error of the previous model
