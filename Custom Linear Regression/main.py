@@ -4,6 +4,8 @@ import numpy as np
 
 abscissa = []
 ordinate = []
+history = []
+upright_trend = False
 
 #Solutions:
 #Dataset	                   Weight	  Bias	        Mean squared error
@@ -15,22 +17,22 @@ ordinate = []
 
 with open('study_hours_scores.csv', mode='r', newline='', encoding='utf-8') as file:
     reader = csv.reader(file)
-    
     for row in reader:
         if row:
-            abscissa.append(int(row[0]))
+            abscissa.append(float(row[0]))
             ordinate.append(float(row[1]))
 
-n = len(abscissa)            
-#weight = 1
-#bias = 1
-history = []
+n = len(abscissa)
+abscissa_average = sum(abscissa)/n
+ordinate_average = sum(ordinate)/n
 
 def score_single_point(abscissa, ordinate, weight, bias): #square the error for the point
     predicted = abscissa * weight + bias
     return (predicted-ordinate)*(predicted-ordinate)
 
-def score_formula(abscissa, ordinate, weight, bias): #mean square error
+# Make scoring functions for: MAE — mean absolute error, RMSE — root mean squared error, Huber loss, MAPE — mean absolute percentage error
+
+def score_formula(abscissa, ordinate, weight, bias): # MSE — mean squared error
     mse = 0
     for i in range(n):
         mse += score_single_point(abscissa[i], ordinate[i], weight, bias)
@@ -77,19 +79,38 @@ def main_v1(abscissa, ordinate): #Bruteforce method - just try all possible comb
 
 def main_v2(abscissa, ordinate):
     improving = True
-    w = 0
-    b = 0
-    previous_score = 500000
-    max_weight = max(ordinate)/min(abscissa) #or maybe take average value for abscissa instead of min value
-    min_weight = min(ordinate)/max(abscissa)
-    max_bias = max(ordinate)-min(abscissa) # maybe switch the logic between weight and bias
-    min_bias = 0
-    while improving:
-        score = score_formula(abscissa, ordinate, w, b)
-        if(previous_score < score):
-            previous_score = score
+    first_half_average=0
+    first_half_x_average=0
+    first_half_y_average=0
+    second_half_average=0
+    second_half_x_average=0
+    second_half_y_average=0
+    
+    for i in range(n):
+        if(i < n/2):
+            first_half_average += ordinate[i]
+            first_half_x_average += abscissa[i]
+            first_half_y_average += ordinate[i]
         else:
-            improving = False
-    print("Not implemented yet")
+            second_half_average += ordinate[i]
+            second_half_x_average += abscissa[i]
+            second_half_y_average += ordinate[i]
+    if(first_half_average < second_half_average):
+        upright_trend = True
 
-main_v1(abscissa, ordinate)
+    if upright_trend:
+        print("upright")
+        #For the first guess
+        starting_weight = (second_half_y_average-first_half_y_average)/(second_half_x_average-first_half_x_average)
+        starting_bias = ordinate_average - (abscissa_average*starting_weight)  # i get -33.07702... 
+        print(starting_weight, starting_bias)
+        print(score_formula(abscissa, ordinate, starting_weight, starting_bias))
+        
+    else:
+        print("downright")
+        #For the first guess
+        starting_weight = (first_half_y_average-second_half_y_average)/(first_half_x_average-second_half_x_average)
+        starting_bias = ordinate_average - (abscissa_average*starting_weight)
+        print(score_formula(abscissa, ordinate, starting_weight, starting_bias))
+
+main_v2(abscissa, ordinate)
