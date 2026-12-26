@@ -6,6 +6,8 @@ abscissa = []
 ordinate = []
 history = []
 upright_trend = False
+accuracy = 2 #shows how many digits after the . of the MSE need to be "perfect"
+#Example "103.18..." is enough if the perfect line get's score 103.18791824 
 
 #Solutions:
 #Dataset	                   Weight	  Bias	        Mean squared error
@@ -77,40 +79,56 @@ def main_v1(abscissa, ordinate): #Bruteforce method - just try all possible comb
     print(best["weight"], best["bias"])
     plot_model(abscissa, ordinate, best["weight"], best["bias"])
 
-def main_v2(abscissa, ordinate):
-    improving = True
-    first_half_average=0
-    first_half_x_average=0
-    first_half_y_average=0
-    second_half_average=0
-    second_half_x_average=0
-    second_half_y_average=0
-    
-    for i in range(n):
-        if(i < n/2):
-            first_half_average += ordinate[i]
-            first_half_x_average += abscissa[i]
-            first_half_y_average += ordinate[i]
-        else:
-            second_half_average += ordinate[i]
-            second_half_x_average += abscissa[i]
-            second_half_y_average += ordinate[i]
-    if(first_half_average < second_half_average):
-        upright_trend = True
+def calculate_perfect_bias(y_average, x_average, starting_weight):
+    return y_average - x_average * starting_weight
 
-    if upright_trend:
-        print("upright")
-        #For the first guess
-        starting_weight = (second_half_y_average-first_half_y_average)/(second_half_x_average-first_half_x_average)
-        starting_bias = ordinate_average - (abscissa_average*starting_weight)  # i get -33.07702... 
-        print(starting_weight, starting_bias)
-        print(score_formula(abscissa, ordinate, starting_weight, starting_bias))
-        
+def main_v2(abscissa, ordinate):
+    if len(abscissa) != len(ordinate) or len(abscissa) < 2:
+        print("At least two matching x and y values are required.")
+        return
+
+    #Sort x and y together so each point stays paired.
+    points = sorted(zip(abscissa, ordinate))
+
+    middle = len(points) // 2 #split in the middle and get int
+    first_half = points[:middle]
+    second_half = points[middle:]
+
+    first_x_average = sum(x for x, y in first_half) / len(first_half)
+    first_y_average = sum(y for x, y in first_half) / len(first_half)
+
+    second_x_average = sum(x for x, y in second_half) / len(second_half)
+    second_y_average = sum(y for x, y in second_half) / len(second_half)
+
+    x_difference = second_x_average - first_x_average
+    y_difference = second_y_average - first_y_average
+
+    if x_difference == 0:
+        print("All x values are the same")
+        return
+
+    starting_weight = y_difference / x_difference
+
+    x_average = sum(abscissa) / len(abscissa)
+    y_average = sum(ordinate) / len(ordinate)
+    starting_bias = calculate_perfect_bias(y_average, x_average, starting_weight) #reuse later
+
+    print("Starting weight:", starting_weight)
+    print("Starting bias:", starting_bias)
+    starting_mse = score_formula(abscissa, ordinate, starting_weight, starting_bias)
+    print("Starting MSE:", starting_mse)
+
+    if starting_weight > 0:
+        print("Upward trend")
+        #try combinations untill we are certain that the best tested formula's MSE matches 
+        #the perfect formula's MSE (at least "accuracy" digits after the .)
+        #Or maybe instead of accuracy have number of attempts or check cycles instead of having to achive certain accuracy
+        #Or maybe something else
+        while True:
+            score = score_formula(abscissa, ordinate, starting_weight*0.9, starting_bias)
+    elif starting_weight < 0:
+        print("Downward trend")
     else:
-        print("downright")
-        #For the first guess
-        starting_weight = (first_half_y_average-second_half_y_average)/(first_half_x_average-second_half_x_average)
-        starting_bias = ordinate_average - (abscissa_average*starting_weight)
-        print(score_formula(abscissa, ordinate, starting_weight, starting_bias))
+        print("Flat trend")
 
 main_v2(abscissa, ordinate)
