@@ -4,7 +4,12 @@ Data classification, LLM, ML, other AI projects
 ## Projects
 **Custom Linear Regression model** - Custom linear regression without external libraries (only matplotlib for plotting the data on a graph) <br>
 Version 1 <br>
-Uses bruteforce to find best model within the given range
+Uses bruteforce to find best model within the given range <br>
+TIME: 2mins 25 seconds 500ms <br>
+COMBINATIONS CHECKED: 2,508,000 <br>
+INIDVIDUAL POINT ERROR CALCULATED: 75,240,000 <br>
+UNIQUE WEIGHTS USED: 836 <br>
+UNIQUE BIAS USED: 3,000 <br>
 <img width="640" height="480" alt="Figure_1" src="https://github.com/user-attachments/assets/f3318b19-6fbc-45db-91f6-0c7c1045cc8f" />
 
 Version 2 <br>
